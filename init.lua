@@ -1,4 +1,6 @@
 
+vim.opt.exrc = true
+
 -- See `:h mapleader`
 -- NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ','
@@ -59,7 +61,7 @@ vim.keymap.set({ 'n' }, '<A-j>', '<C-w>j')
 vim.keymap.set({ 'n' }, '<A-k>', '<C-w>k')
 vim.keymap.set({ 'n' }, '<A-l>', '<C-w>l')
 
-vim.keymap.set({ 'n', 'v' }, 'd', '"_d')
+vim.keymap.set({ 'n', 'v' }, 'D', '"_d')
 
 -- AUTOCOMMANDS (EVENT HANDLERS)
 --
@@ -101,8 +103,6 @@ vim.pack.add({
   'https://github.com/ibhagwan/fzf-lua',
   -- Enhanced quickfix/loclist
   'https://github.com/stevearc/quicker.nvim',
-  -- Git integration
-  'https://github.com/lewis6991/gitsigns.nvim',
   -- Treesitter
   'https://github.com/nvim-treesitter/nvim-treesitter',
   -- File explorering
@@ -119,6 +119,7 @@ vim.pack.add({
   -- Inline errors
   'https://github.com/rachartier/tiny-inline-diagnostic.nvim',
   -- Git integration
+  'https://github.com/lewis6991/gitsigns.nvim',
   'https://github.com/NeogitOrg/neogit',
   'https://github.com/sindrets/diffview.nvim',
   'https://github.com/m00qek/baleia.nvim',
@@ -137,6 +138,8 @@ vim.pack.add({
   'https://github.com/wakatime/vim-wakatime',
   -- Godot
   'https://github.com/Lommix/godot.nvim',
+  -- Keybind help
+  'https://github.com/folke/which-key.nvim',
 })
 
 require('fzf-lua').setup { fzf_colors = true }
@@ -158,6 +161,7 @@ vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live gr
 vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
 vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
 vim.keymap.set({'n', 'x'}, '<leader>a', function() require("tiny-code-action").code_action() end, {noremap=true, silent=true})
+vim.keymap.set({'n', 'x'}, '<leader>d', function() vim.lsp.buf.definition() end)
 vim.keymap.set('n', '<leader>c', ':CccPick<cr>', { desc = 'Pick color' })
 vim.keymap.set('n', '<leader>n', ':Neotree<cr>', { desc = 'Neotree' })
 vim.keymap.set('n', '<leader>g', ':Neogit<cr>', { desc = 'Neogit' })
@@ -216,17 +220,6 @@ cmp.setup({
   },
 })
 
--- To use git you need to install the plugin petertriho/cmp-git and uncomment lines below
--- Set configuration for specific filetype.
---[[ cmp.setup.filetype('gitcommit', {
-  sources = cmp.config.sources({
-    { name = 'git' },
-  }, {
-    { name = 'buffer' },
-  })
-})
-require("cmp_git").setup() ]]--
-
 -- Use buffer source for `/` and `?` (if you enabled `native_menu`, this won't work anymore).
 cmp.setup.cmdline({ '/', '?' }, {
   mapping = cmp.mapping.preset.cmdline(),
@@ -247,7 +240,7 @@ cmp.setup.cmdline(':', {
 })
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
-vim.lsp.config('rust_analyzer', {capabilities = capabilities})
+vim.lsp.config('rust_analyzer', { capabilities = capabilities })
 vim.lsp.config('cssls', {capabilities = capabilities})
 vim.lsp.config('quick_lint_js', {capabilities = capabilities})
 vim.lsp.config('ts_ls', {capabilities = capabilities})
