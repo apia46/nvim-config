@@ -1,5 +1,5 @@
 
-vim.opt.exrc = true
+vim.o.exrc = true
 
 -- See `:h mapleader`
 -- NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
